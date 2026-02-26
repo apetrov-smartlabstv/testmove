@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MouseMove Test</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    #log {
+      margin-top: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 400px;
+      background: #f9f9f9;
+    }
+    #box {
+      width: 300px;
+      height: 200px;
+      background: #eee;
+      border: 2px dashed #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+    #box.dragging {
+      background: #cce5ff;
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+
+<div id="box">Drag inside me</div>
+<div id="log"></div>
+
+<script>
+  const box = document.getElementById('box');
+  const logEl = document.getElementById('log');
+
+  let isDragging = false;
+  let lastX = null;
+  let lastY = null;
+
+  function log(msg) {
+    const div = document.createElement('div');
+    div.textContent = msg;
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  box.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    box.classList.add('dragging');
+    log(`mousedown at (${lastX}, ${lastY})`);
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+
+    // фильтруем, если координаты не изменились
+    //if (e.clientX === lastX && e.clientY === lastY) return;
+
+    lastX = e.clientX;
+    lastY = e.clientY;
+    log(`mousemove at (${lastX}, ${lastY})`);
+  });
+
+  document.addEventListener('mouseup', (e) => {
+    if (!isDragging) return;
+
+    isDragging = false;
+    box.classList.remove('dragging');
+    log(`mouseup at (${e.clientX}, ${e.clientY})`);
+  });
+</script>
+
+</body>
+</html>
